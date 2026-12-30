@@ -180,7 +180,7 @@ h1 span{color:var(--red)}
   background:var(--red);
   color:#fff;
 }
-.mode-tab:focus-visible,.btn:focus-visible,.quick-btn:focus-visible{
+.mode-tab:focus-visible,.btn:focus-visible{
   outline:3px solid #f4b7ba;
   outline-offset:2px;
 }
@@ -244,7 +244,7 @@ h1 span{color:var(--red)}
 }
 
 .input-box{
-  height:74px;
+  height:68px;
   border:1.5px solid #d9dde5;
   border-radius:16px;
   background:#fff;
@@ -261,19 +261,26 @@ h1 span{color:var(--red)}
   border-color:#d93025;
   box-shadow:0 0 0 4px rgba(217,48,37,.08);
 }
+
+/* Minimal 16px agar tidak memicu auto-zoom di HP/mobile */
 .input-box input{
   border:0;
   outline:0;
   background:transparent;
   width:100%;
   min-width:0;
-  font:800 clamp(26px,5vw,32px)/1 inherit;
+  font-family:inherit;
+  font-weight:800;
+  font-size:clamp(18px, 4.5vw, 30px);
+  line-height:1.2;
   color:var(--ink);
-  letter-spacing:-.035em;
+  letter-spacing:-.025em;
 }
 .input-box input::placeholder{
   color:#c5cad3;
-  font-weight:700;
+  font-weight:650;
+  font-size:16px;
+  letter-spacing:0;
 }
 .input-unit{
   font-size:12px;
@@ -481,6 +488,7 @@ footer strong{color:#4b5260;font-weight:800}
   .mode-tab{padding:11px 8px;font-size:11.5px;gap:6px;flex-direction:column;text-align:center}
   .calc-head{flex-direction:column;gap:8px}
   .input-label-row{flex-direction:column;align-items:flex-start;gap:2px}
+  .input-box input{font-size:16px}
   .workspace-body{padding:20px 18px}
   .result{padding:18px}
   .action-row{gap:8px}
@@ -500,9 +508,9 @@ footer strong{color:#4b5260;font-weight:800}
 
 <main>
   <section class="hero">
-    <div class="badge">perhitungan nilai tka</div>
+    <div class="badge">Simulasi Linear Proporsional</div>
     <h1>Konverter Nilai <span>TKA</span></h1>
-    <p>Hitung konversi nilai 0–100 ke skor TKA 200–800 atau sebaliknya.</p>
+    <p>Hitung konversi nilai 0–100 ke skor TKA 200–800 atau sebaliknya secara instan.</p>
   </section>
 
   <section class="workspace">
@@ -695,7 +703,6 @@ $('copy').addEventListener('click', async () => {
   toast('Hasil berhasil disalin.');
 });
 
-// Inisialisasi langsung menampilkan kalkulator sejak awal
 setMode('forward', false);
 </script>
 </body>
