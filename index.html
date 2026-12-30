@@ -1,0 +1,702 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#c91520">
+<title>Konverter Nilai TKA — Neutron Murangan</title>
+<style>
+:root{
+  --red:#c91520;
+  --red-dark:#9e0d16;
+  --red-soft:#fff3f4;
+  --red-border:#f7d5d7;
+  --ink:#14171f;
+  --ink-soft:#4a505d;
+  --muted:#7b8290;
+  --line:#e6e8ee;
+  --bg:#f4f6f9;
+  --card:#ffffff;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:
+    radial-gradient(900px 420px at 50% -120px, rgba(201,21,32,.09), transparent 70%),
+    var(--bg);
+  color:var(--ink);
+  font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+}
+.topline{height:4px;background:linear-gradient(90deg,#8e0b13,var(--red),#f0525c)}
+.site-header{
+  height:78px;
+  background:rgba(255,255,255,.9);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+  display:flex;
+  align-items:center;
+  position:sticky;
+  top:0;
+  z-index:20;
+}
+.header-inner{
+  width:min(1040px,calc(100% - 40px));
+  margin:auto;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+}
+.logo{
+  width:170px;
+  height:auto;
+  max-height:52px;
+  object-fit:contain;
+  object-position:left center;
+  display:block;
+}
+.header-right{
+  display:flex;
+  align-items:center;
+  gap:9px;
+  color:#5b6270;
+  font-size:11px;
+  font-weight:750;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  background:#f6f7fa;
+  border:1px solid var(--line);
+  padding:8px 13px;
+  border-radius:999px;
+}
+.status-dot{
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  background:#1f9d63;
+  box-shadow:0 0 0 4px rgba(31,157,99,.15);
+}
+
+main{
+  width:min(680px,calc(100% - 32px));
+  margin:40px auto 52px;
+  flex:1;
+}
+.hero{
+  text-align:center;
+  margin-bottom:24px;
+}
+.badge{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:var(--red);
+  background:var(--red-soft);
+  border:1px solid var(--red-border);
+  padding:6px 12px;
+  border-radius:999px;
+  margin-bottom:12px;
+}
+h1{
+  font-size:clamp(28px,5vw,40px);
+  letter-spacing:-.045em;
+  line-height:1.1;
+  margin:0;
+  font-weight:850;
+}
+h1 span{color:var(--red)}
+.hero p{
+  font-size:13px;
+  color:var(--muted);
+  line-height:1.6;
+  max-width:460px;
+  margin:10px auto 0;
+}
+
+.workspace{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:24px;
+  box-shadow:0 20px 50px rgba(20,23,31,.06), 0 2px 6px rgba(20,23,31,.03);
+  overflow:hidden;
+}
+
+/* Top Tab Bar Menu */
+.mode-bar{
+  background:#f7f8fb;
+  border-bottom:1px solid var(--line);
+  padding:10px;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:8px;
+}
+.mode-tab{
+  border:1px solid transparent;
+  background:transparent;
+  color:var(--ink-soft);
+  border-radius:14px;
+  padding:13px 14px;
+  cursor:pointer;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:9px;
+  font-family:inherit;
+  font-size:12.5px;
+  font-weight:750;
+  transition:all .2s ease;
+}
+.mode-tab:hover{
+  background:rgba(255,255,255,.7);
+  color:var(--ink);
+}
+.mode-tab.active{
+  background:#fff;
+  color:var(--red);
+  border-color:#e9d6d7;
+  box-shadow:0 4px 14px rgba(201,21,32,.09);
+}
+.mode-tab .tab-icon{
+  width:26px;
+  height:26px;
+  border-radius:8px;
+  display:grid;
+  place-items:center;
+  background:#eceff4;
+  color:var(--ink-soft);
+  font-size:13px;
+  font-weight:800;
+  transition:all .2s ease;
+  flex-shrink:0;
+}
+.mode-tab.active .tab-icon{
+  background:var(--red);
+  color:#fff;
+}
+.mode-tab:focus-visible,.btn:focus-visible,.quick-btn:focus-visible{
+  outline:3px solid #f4b7ba;
+  outline-offset:2px;
+}
+
+.workspace-body{
+  padding:clamp(22px,4.5vw,32px);
+}
+.calc-head{
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:12px;
+  margin-bottom:20px;
+}
+.calc-title{
+  font-size:18px;
+  font-weight:850;
+  letter-spacing:-.025em;
+  margin:0;
+}
+.calc-subtitle{
+  font-size:12px;
+  color:var(--muted);
+  margin-top:4px;
+  line-height:1.5;
+}
+.pill{
+  background:var(--red-soft);
+  color:var(--red);
+  border:1px solid var(--red-border);
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:.06em;
+  padding:7px 11px;
+  border-radius:999px;
+  white-space:nowrap;
+}
+
+.input-label-row{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  margin-bottom:9px;
+}
+.input-label{
+  font-size:12px;
+  font-weight:750;
+  color:var(--ink-soft);
+}
+.decimal-tip{
+  font-size:10.5px;
+  color:var(--muted);
+}
+.decimal-tip code{
+  background:#f1f3f7;
+  color:var(--ink);
+  padding:1px 5px;
+  border-radius:4px;
+  font-weight:700;
+}
+
+.input-box{
+  height:74px;
+  border:1.5px solid #d9dde5;
+  border-radius:16px;
+  background:#fff;
+  display:flex;
+  align-items:center;
+  padding:0 18px;
+  transition:border-color .18s, box-shadow .18s;
+}
+.input-box:focus-within{
+  border-color:var(--red);
+  box-shadow:0 0 0 4px rgba(201,21,32,.09);
+}
+.input-box.invalid{
+  border-color:#d93025;
+  box-shadow:0 0 0 4px rgba(217,48,37,.08);
+}
+.input-box input{
+  border:0;
+  outline:0;
+  background:transparent;
+  width:100%;
+  min-width:0;
+  font:800 clamp(26px,5vw,32px)/1 inherit;
+  color:var(--ink);
+  letter-spacing:-.035em;
+}
+.input-box input::placeholder{
+  color:#c5cad3;
+  font-weight:700;
+}
+.input-unit{
+  font-size:12px;
+  font-weight:800;
+  color:#858c99;
+  background:#f4f5f8;
+  padding:6px 10px;
+  border-radius:8px;
+  white-space:nowrap;
+  margin-left:10px;
+}
+
+.range-row{
+  display:flex;
+  justify-content:space-between;
+  color:#9298a5;
+  font-size:11px;
+  margin-top:8px;
+  font-weight:500;
+}
+
+/* Result Card */
+.result{
+  margin-top:22px;
+  border-radius:18px;
+  background:linear-gradient(135deg,#fff5f5 0%,#ffecee 100%);
+  border:1px solid var(--red-border);
+  padding:22px;
+  position:relative;
+  overflow:hidden;
+}
+.result::after{
+  content:"";
+  position:absolute;
+  right:-36px;
+  top:-36px;
+  width:130px;
+  height:130px;
+  border-radius:50%;
+  background:rgba(201,21,32,.05);
+  pointer-events:none;
+}
+.result-caption{
+  font-size:10px;
+  color:#a24f55;
+  text-transform:uppercase;
+  font-weight:850;
+  letter-spacing:.14em;
+}
+.result-line{
+  display:flex;
+  align-items:baseline;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-top:6px;
+}
+.result-number{
+  font-size:clamp(40px,8vw,54px);
+  font-weight:900;
+  line-height:1.02;
+  letter-spacing:-.05em;
+  color:var(--red);
+  overflow-wrap:anywhere;
+}
+.result-unit{
+  font-size:12px;
+  color:#9a5a5f;
+  font-weight:700;
+}
+.progress-track{
+  margin-top:16px;
+  height:7px;
+  border-radius:999px;
+  background:rgba(201,21,32,.13);
+  overflow:hidden;
+}
+.progress-fill{
+  height:100%;
+  width:0%;
+  border-radius:999px;
+  background:linear-gradient(90deg,var(--red),#f05a63);
+  transition:width .25s ease;
+}
+.result-hint{
+  font-size:11px;
+  color:#9c6b6f;
+  margin-top:9px;
+  font-weight:500;
+}
+
+.action-row{
+  display:flex;
+  gap:10px;
+  margin-top:18px;
+}
+.btn{
+  height:46px;
+  border:0;
+  border-radius:12px;
+  padding:0 18px;
+  font-family:inherit;
+  font-size:12px;
+  font-weight:800;
+  cursor:pointer;
+  transition:all .18s ease;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:7px;
+}
+.btn-main{
+  background:var(--red);
+  color:#fff;
+  flex:1;
+  box-shadow:0 8px 18px rgba(201,21,32,.22);
+}
+.btn-main:hover{
+  background:var(--red-dark);
+  transform:translateY(-1px);
+}
+.btn-secondary{
+  background:#f1f3f7;
+  color:#4b5260;
+}
+.btn-secondary:hover{
+  background:#e5e8ef;
+}
+
+.info{
+  margin-top:18px;
+  padding:15px 17px;
+  border:1px solid var(--line);
+  border-radius:14px;
+  background:#fff;
+  display:flex;
+  gap:12px;
+  font-size:11px;
+  line-height:1.65;
+  color:#6c7382;
+}
+.info-mark{
+  flex:0 0 20px;
+  width:20px;
+  height:20px;
+  border-radius:50%;
+  background:#eef1f5;
+  color:#5b6270;
+  display:grid;
+  place-items:center;
+  font-weight:900;
+  font-size:11px;
+  margin-top:1px;
+}
+.info strong{color:#3c424f}
+
+.formula{
+  text-align:center;
+  color:#858c99;
+  font-size:11px;
+  line-height:1.85;
+  margin:16px 0 0;
+}
+.formula b{color:#555c6b}
+
+footer{
+  text-align:center;
+  padding:20px 15px;
+  color:#8f95a3;
+  font-size:11px;
+  border-top:1px solid var(--line);
+  background:#fff;
+}
+footer strong{color:#4b5260;font-weight:800}
+
+.toast{
+  position:fixed;
+  left:50%;
+  bottom:24px;
+  transform:translate(-50%,14px);
+  background:#171920;
+  color:#fff;
+  border-radius:10px;
+  padding:11px 18px;
+  font-size:12px;
+  font-weight:700;
+  opacity:0;
+  transition:.22s ease;
+  pointer-events:none;
+  white-space:nowrap;
+  box-shadow:0 10px 28px rgba(0,0,0,.22);
+  z-index:50;
+}
+.toast.show{
+  opacity:1;
+  transform:translate(-50%,0);
+}
+
+@media(max-width:560px){
+  .site-header{height:68px}
+  .header-inner{width:calc(100% - 28px)}
+  .logo{width:140px;max-height:46px}
+  .header-right{font-size:9px;padding:6px 10px}
+  main{margin:28px auto 38px;width:calc(100% - 24px)}
+  .mode-bar{padding:8px;gap:6px}
+  .mode-tab{padding:11px 8px;font-size:11.5px;gap:6px;flex-direction:column;text-align:center}
+  .calc-head{flex-direction:column;gap:8px}
+  .input-label-row{flex-direction:column;align-items:flex-start;gap:2px}
+  .workspace-body{padding:20px 18px}
+  .result{padding:18px}
+  .action-row{gap:8px}
+  .btn{padding:0 14px}
+}
+</style>
+</head>
+<body>
+<div class="topline"></div>
+
+<header class="site-header">
+  <div class="header-inner">
+    <img class="logo" src="https://portal.neutron.co.id/images/logo.png" alt="Neutron Murangan" onerror="this.alt='NEUTRON MURANGAN';this.style.width='auto';this.style.maxWidth='180px'">
+    <div class="header-right"><i class="status-dot"></i><span>NEUTRON MURANGAN</span></div>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="badge">perhitungan nilai tka</div>
+    <h1>Konverter Nilai <span>TKA</span></h1>
+    <p>Hitung konversi nilai 0–100 ke skor TKA 200–800 atau sebaliknya.</p>
+  </section>
+
+  <section class="workspace">
+    <!-- Menu Bar di Atas -->
+    <div class="mode-bar" role="tablist" aria-label="Pilih mode konversi">
+      <button class="mode-tab active" type="button" role="tab" aria-selected="true" data-mode="forward">
+        <span class="tab-icon">↗</span>
+        <span>Nilai 0–100 → Skor TKA</span>
+      </button>
+      <button class="mode-tab" type="button" role="tab" aria-selected="false" data-mode="reverse">
+        <span class="tab-icon">↙</span>
+        <span>Skor TKA → Nilai 0–100</span>
+      </button>
+    </div>
+
+    <!-- Input Langsung Tampil Sejak Awal -->
+    <div class="workspace-body">
+      <div class="calc-head">
+        <div>
+          <h2 class="calc-title" id="calcTitle">Nilai 0–100 ke skor TKA</h2>
+          <div class="calc-subtitle" id="calcSubtitle">Masukkan nilai awal untuk mendapatkan estimasi skor TKA.</div>
+        </div>
+        <span class="pill" id="pill">0–100 → 200–800</span>
+      </div>
+
+      <div class="input-label-row">
+        <label class="input-label" id="inputLabel" for="numberInput">Masukkan nilai (0–100)</label>
+        <span class="decimal-tip">Desimal bisa pakai <code>,</code> atau <code>.</code></span>
+      </div>
+
+      <div class="input-box" id="inputBox">
+        <input id="numberInput" type="text" inputmode="decimal" placeholder="Contoh: 85,5 atau 85.5" autocomplete="off">
+        <span class="input-unit" id="inputUnit">/ 100</span>
+      </div>
+
+      <div class="range-row">
+        <span id="minLabel">Minimum: 0</span>
+        <span id="maxLabel">Maksimum: 100</span>
+      </div>
+
+      <div class="result" aria-live="polite">
+        <div class="result-caption">Hasil konversi</div>
+        <div class="result-line">
+          <span class="result-number" id="result">—</span>
+          <span class="result-unit" id="resultUnit">Skor TKA · skala 200–800</span>
+        </div>
+        <div class="progress-track" aria-hidden="true">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <div class="result-hint" id="resultHint">Hasil akan muncul otomatis setelah nilai dimasukkan.</div>
+      </div>
+
+      <div class="action-row">
+        <button class="btn btn-main" type="button" id="copy">Salin hasil</button>
+        <button class="btn btn-secondary" type="button" id="reset">Hapus angka</button>
+      </div>
+    </div>
+  </section>
+
+  <aside class="info">
+    <span class="info-mark">i</span>
+    <div><strong>Catatan metode:</strong> Konversi ini menggunakan rumus linear proporsional untuk kebutuhan simulasi/pemetaan nilai. Hasilnya bukan skor IRT resmi TKA. Skor resmi TKA memerlukan proses estimasi kemampuan berdasarkan karakteristik butir soal dan respons peserta.</div>
+  </aside>
+
+  <div class="formula">
+    <b>Rumus linear:</b> Skor TKA = 200 + (Nilai ÷ 100 × 600)<br>
+    Nilai = (Skor TKA − 200) ÷ 600 × 100
+  </div>
+</main>
+
+<footer>© 2026 <strong>NEUTRON MURANGAN · YOGYAKARTA-18</strong></footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const $ = id => document.getElementById(id);
+let direction = 'forward';
+let computed = '';
+const number = $('numberInput');
+
+const format = n => Number(n.toFixed(2)).toLocaleString('id-ID', {
+  minimumFractionDigits: 0,
+  maximumFractionDigits: 2
+});
+
+function parseDecimal(raw) {
+  const cleaned = raw.trim().replace(/\s+/g, '').replace(',', '.');
+  if (cleaned === '') return null;
+  if (!/^-?\d*(\.\d*)?$/.test(cleaned) || cleaned === '.' || cleaned === '-') return NaN;
+  return Number(cleaned);
+}
+
+function setMode(mode, focusInput = true) {
+  direction = mode;
+  const forward = mode === 'forward';
+
+  document.querySelectorAll('.mode-tab').forEach(btn => {
+    const active = btn.dataset.mode === mode;
+    btn.classList.toggle('active', active);
+    btn.setAttribute('aria-selected', String(active));
+  });
+
+  $('calcTitle').textContent = forward ? 'Nilai 0–100 ke skor TKA' : 'Skor TKA ke nilai 0–100';
+  $('calcSubtitle').textContent = forward
+    ? 'Masukkan nilai awal untuk mendapatkan estimasi skor TKA.'
+    : 'Masukkan skor TKA untuk mendapatkan nilai ekuivalen.';
+  $('pill').textContent = forward ? '0–100 → 200–800' : '200–800 → 0–100';
+  $('inputLabel').textContent = forward ? 'Masukkan nilai (0–100)' : 'Masukkan skor TKA (200–800)';
+  $('inputUnit').textContent = forward ? '/ 100' : '/ 800';
+  $('minLabel').textContent = forward ? 'Minimum: 0' : 'Minimum: 200';
+  $('maxLabel').textContent = forward ? 'Maksimum: 100' : 'Maksimum: 800';
+  $('resultUnit').textContent = forward ? 'Skor TKA · skala 200–800' : 'Nilai · skala 0–100';
+  number.placeholder = forward ? 'Contoh: 85,5 atau 85.5' : 'Contoh: 650,5 atau 650.5';
+
+  number.value = '';
+  render();
+  if (focusInput) number.focus();
+}
+
+function render() {
+  const raw = number.value;
+  computed = '';
+  $('inputBox').classList.remove('invalid');
+
+  if (raw.trim() === '') {
+    $('result').textContent = '—';
+    $('progressFill').style.width = '0%';
+    $('resultHint').textContent = 'Hasil akan muncul otomatis setelah nilai dimasukkan.';
+    return;
+  }
+
+  const n = parseDecimal(raw);
+  const min = direction === 'forward' ? 0 : 200;
+  const max = direction === 'forward' ? 100 : 800;
+
+  if (!Number.isFinite(n) || n < min || n > max) {
+    $('inputBox').classList.add('invalid');
+    $('result').textContent = '—';
+    $('progressFill').style.width = '0%';
+    $('resultHint').textContent = `Masukkan angka antara ${min} dan ${max} (boleh pakai koma atau titik).`;
+    return;
+  }
+
+  const ratio = (n - min) / (max - min);
+  const result = direction === 'forward'
+    ? 200 + ratio * 600
+    : ratio * 100;
+
+  computed = format(result);
+  $('result').textContent = computed;
+  $('progressFill').style.width = `${Math.max(0, Math.min(100, ratio * 100))}%`;
+  $('resultHint').textContent = 'Perhitungan linear berhasil.';
+}
+
+document.querySelectorAll('.mode-tab').forEach(btn => {
+  btn.addEventListener('click', () => setMode(btn.dataset.mode, true));
+});
+
+number.addEventListener('input', render);
+
+$('reset').addEventListener('click', () => {
+  number.value = '';
+  render();
+  number.focus();
+});
+
+let toastTimer;
+function toast(message) {
+  const t = $('toast');
+  t.textContent = message;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 1900);
+}
+
+$('copy').addEventListener('click', async () => {
+  if (!computed) {
+    toast('Masukkan nilai yang valid terlebih dahulu.');
+    return;
+  }
+  try {
+    await navigator.clipboard.writeText(computed);
+  } catch (e) {
+    const t = document.createElement('textarea');
+    t.value = computed;
+    document.body.appendChild(t);
+    t.select();
+    document.execCommand('copy');
+    t.remove();
+  }
+  toast('Hasil berhasil disalin.');
+});
+
+// Inisialisasi langsung menampilkan kalkulator sejak awal
+setMode('forward', false);
+</script>
+</body>
+</html>
